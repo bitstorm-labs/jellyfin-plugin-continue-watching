@@ -1,8 +1,7 @@
-# Code owners are asked to review changes to these paths. main does not
-# require pull requests yet: the release workflow pushes manifest.json straight
-# to main with GITHUB_TOKEN, which no ruleset can exempt. Once that push uses a
-# deploy key, the "main: reviews and checks" ruleset can require code-owner
-# review here too.
+# Code owners are asked to review changes to these paths. The release
+# workflow pushes manifest.json to main as the bitstorm-bot app once its
+# secrets are set as Actions secrets; with the app as a ruleset bypass actor,
+# main can then require pull requests, the CI check and code-owner review.
 #
 # They cover everything that runs with repository credentials or decides
 # what ships: workflows and their scripts, the build and release config, and

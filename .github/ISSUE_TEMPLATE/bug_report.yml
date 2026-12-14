@@ -1,0 +1,36 @@
+name: Bug report
+description: Something isn't working
+labels: [bug]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Continue Watching version
+      placeholder: e.g. 0.2.0.0 (Dashboard → Plugins)
+    validations:
+      required: true
+  - type: input
+    id: jellyfin
+    attributes:
+      label: Jellyfin version and install type
+      placeholder: e.g. 12.1.0, Docker
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client
+      placeholder: e.g. Sashimi on Apple TV 1.6, or a direct API call
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: For ordering problems, list the items you saw and where you expected them.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines
+      description: Lines mentioning Jellyfin.Plugin.ContinueWatching from the Jellyfin log. Remove server addresses, user names and API keys.
+      render: text

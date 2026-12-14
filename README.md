@@ -85,11 +85,11 @@ Air date plays no part.
 ## Build and install
 
 The plugin needs the .NET 10 SDK (Jellyfin.Controller 12.1.0 is net10.0 only). Core
-and its tests build on .NET 9.
+and its tests build on .NET 9 or 10. These are the commands CI runs:
 
 ```bash
-dotnet test
-dotnet build src/Jellyfin.Plugin.ContinueWatching -c Release
+dotnet test tests/Jellyfin.Plugin.ContinueWatching.Core.Tests
+dotnet build src/Jellyfin.Plugin.ContinueWatching -c Release -warnaserror
 ```
 
 To install, stop Jellyfin, then copy `Jellyfin.Plugin.ContinueWatching.dll`,
@@ -98,9 +98,28 @@ To install, stop Jellyfin, then copy `Jellyfin.Plugin.ContinueWatching.dll`,
 `<jellyfin-config>/plugins/ContinueWatching_<version>/`, and start Jellyfin again. Copying over a
 running server's DLL makes it look like Jellyfin crashed.
 
+## Versioning
+
+Released as `vMAJOR.MINOR.PATCH` tags. Each tag builds the plugin, publishes a zip to
+[Releases](https://github.com/bitstorm-labs/jellyfin-plugin-continue-watching/releases),
+and appends the version to `manifest.json`, so the repository URL above lists every
+release.
+
+## Contributing
+
+Bug reports and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) and
+the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: [SECURITY.md](SECURITY.md),
+please report them privately.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
 ## Credits
 
 Built on [Jellyfin](https://jellyfin.org/) (the Jellyfin project, GPL-2.0) and its
-`Jellyfin.Controller` plugin API. Sashimi is a separate Bitstorm Labs client for
-Jellyfin. Jellyfin is a separate project under its own license, and this plugin is
-not affiliated with or endorsed by it.
+`Jellyfin.Controller` plugin API. The plugin contacts no outside service. Full details
+and licenses, including the build and test tools, are in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Sashimi is a separate Bitstorm Labs
+client for Jellyfin. Jellyfin is a separate project under its own license, and this
+plugin is not affiliated with or endorsed by it.
