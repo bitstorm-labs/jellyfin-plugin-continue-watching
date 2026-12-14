@@ -26,5 +26,7 @@ CI uses these GitHub Actions, all MIT-licensed and pinned to commit SHAs:
 [actions/checkout](https://github.com/actions/checkout),
 [actions/setup-dotnet](https://github.com/actions/setup-dotnet),
 [actions/create-github-app-token](https://github.com/actions/create-github-app-token),
+[actions/upload-artifact](https://github.com/actions/upload-artifact),
+[actions/download-artifact](https://github.com/actions/download-artifact),
 [softprops/action-gh-release](https://github.com/softprops/action-gh-release) and
 [dependabot/fetch-metadata](https://github.com/dependabot/fetch-metadata).
