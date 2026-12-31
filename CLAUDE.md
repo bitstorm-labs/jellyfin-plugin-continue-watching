@@ -16,14 +16,16 @@ which fall back to their own merge on a 404. The design is in
 - `src/Jellyfin.Plugin.ContinueWatching`: a thin shell (net10.0, Jellyfin.Controller
   12.1.0) that reads Resume, Next Up and history from the server, passes them to Core,
   and returns DTOs. Keep logic out of it. If something here needs a test, move it into
-  Core.
+  Core. The exception is what the shell asks Jellyfin for: `tests/Jellyfin.Plugin.ContinueWatching.Tests`
+  (net10.0, fake managers) checks the queries.
 
 ## Commands
 
 ```bash
-dotnet test                                                    # Core tests (.NET 9 or 10)
+dotnet test tests/Jellyfin.Plugin.ContinueWatching.Core.Tests  # Core tests (.NET 9 or 10)
 export PATH="$HOME/.dotnet:$PATH" DOTNET_ROOT="$HOME/.dotnet"  # .NET 10 SDK lives here
 dotnet build src/Jellyfin.Plugin.ContinueWatching -c Release
+dotnet test                                                    # all tests (needs .NET 10)
 ```
 
 ## Deploy (Docker Jellyfin)

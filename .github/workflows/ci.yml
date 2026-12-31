@@ -24,5 +24,7 @@ jobs:
             10.0.x
       - name: Test the ranking and request rules
         run: dotnet test tests/Jellyfin.Plugin.ContinueWatching.Core.Tests
+      - name: Test the plugin shell
+        run: dotnet test tests/Jellyfin.Plugin.ContinueWatching.Tests
       - name: Build the plugin
         run: dotnet build src/Jellyfin.Plugin.ContinueWatching -c Release -warnaserror

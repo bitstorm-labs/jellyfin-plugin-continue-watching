@@ -53,7 +53,9 @@ jobs:
             9.0.x
             10.0.x
       - name: Test
-        run: dotnet test tests/Jellyfin.Plugin.ContinueWatching.Core.Tests
+        run: |
+          dotnet test tests/Jellyfin.Plugin.ContinueWatching.Core.Tests
+          dotnet test tests/Jellyfin.Plugin.ContinueWatching.Tests
       # Stamp the assembly with the tag's version so Jellyfin reports what is
       # actually installed, whatever the csproj says.
       - name: Publish
