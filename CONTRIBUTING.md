@@ -14,10 +14,11 @@ posting.
 ## Code changes
 
 1. Fork, branch, and keep the change focused on one thing.
-2. Build and test. The tests need the .NET 9 or 10 SDK; the plugin itself needs
-   .NET 10 because `Jellyfin.Controller` 12.1.0 is net10.0 only:
+2. Build and test. The Core tests need the .NET 9 or 10 SDK; the plugin and its
+   own tests need .NET 10 because `Jellyfin.Controller` 12.1.0 is net10.0 only:
    ```bash
    dotnet test tests/Jellyfin.Plugin.ContinueWatching.Core.Tests
+   dotnet test tests/Jellyfin.Plugin.ContinueWatching.Tests
    dotnet build src/Jellyfin.Plugin.ContinueWatching -c Release -warnaserror
    ```
 3. Put rules in `Jellyfin.Plugin.ContinueWatching.Core`, not the plugin shell,
