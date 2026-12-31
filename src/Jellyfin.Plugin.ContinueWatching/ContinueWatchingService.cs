@@ -53,7 +53,7 @@ public class ContinueWatchingService
             IsVirtualItem = false,
             CollapseBoxSetItems = false,
             Limit = CandidateDepth,
-            DtoOptions = lean
+            DtoOptions = dtoOptions
         }));
 
         var nextUpTask = Task.Run(() => _tvSeriesManager.GetNextUp(
@@ -65,7 +65,7 @@ public class ContinueWatchingService
                 EnableResumable = true,
                 NextUpDateCutoff = DateTime.MinValue
             },
-            lean).Items);
+            dtoOptions).Items);
 
         var historyTask = Task.Run(() => _libraryManager.GetItemList(new InternalItemsQuery(user)
         {
